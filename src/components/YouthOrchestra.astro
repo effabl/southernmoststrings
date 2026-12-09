@@ -1,0 +1,361 @@
+---
+const pillars = [
+  {
+    icon: '👂',
+    title: 'Ear Training & Listening',
+    desc: 'Deepening auditory sensitivity and musical intuition from the earliest stages.',
+  },
+  {
+    icon: '🎼',
+    title: 'Music Literacy & Theory',
+    desc: 'Empowering students to read, understand, and compose with fluent confidence.',
+  },
+  {
+    icon: '🎻',
+    title: 'Live Island Performance',
+    desc: 'Regular concerts across Key West that build poise, presence, and stage craft.',
+  },
+  {
+    icon: '🤝',
+    title: 'Community & Harmony',
+    desc: 'Cultivating teamwork, lifelong friendships, and creative connection.',
+  },
+];
+---
+
+<section class="syo-section" id="syo">
+  <span class="sms-anchor" id="syo-anchor"></span>
+
+  <div class="section-container">
+    <div class="section-header text-center reveal-elem">
+      <div class="section-tag">
+        <span class="tag-icon">✦</span>
+        <span>Youth Music Education</span>
+      </div>
+      <h2 class="section-title">Southernmost Youth Orchestra</h2>
+      <p class="section-subtitle">
+        Empowering Key West’s rising musicians through an innovative curriculum blending classical discipline with contemporary folk and fiddle traditions.
+      </p>
+    </div>
+
+    <!-- Main SYO Showcase Grid -->
+    <div class="syo-grid">
+      <!-- Video Showcase -->
+      <div class="syo-video-col reveal-elem">
+        <div class="video-card">
+          <div class="video-frame-container" id="video-container">
+            <iframe 
+              class="video-iframe"
+              src="https://www.youtube-nocookie.com/embed/hSL4dSDmCmQ?start=2764&enablejsapi=1" 
+              title="SYO Spring Concert Performance" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+          <div class="video-meta">
+            <span class="video-badge">Live Performance</span>
+            <h3 class="video-title">SYO Spring Showcase '26</h3>
+            <p class="video-desc">Watch our talented students perform live in Key West under the direction of Irie Monte.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content & Info -->
+      <div class="syo-content-col reveal-elem">
+        <div class="syo-card-info">
+          <div class="syo-photo-preview">
+            <img 
+              src="/images/youth-orchestra.webp" 
+              alt="Southernmost Youth Orchestra rehearsal" 
+              class="syo-img" 
+              loading="lazy" 
+            />
+          </div>
+
+          <div class="syo-text-block">
+            <h3 class="syo-mission-title">Our Educational Mission</h3>
+            <p class="syo-mission-lead">
+              The Southernmost Youth Orchestra empowers young musicians through a multifaceted music education that blends classical and non-classical approaches. Guided by a strong focus on ear training, music theory, literacy, and live performance, our members build essential listening skills, self-esteem, and collaborative spirit, bringing harmony and connection to our diverse community.
+            </p>
+
+            <div class="syo-resources">
+              <a 
+                href="https://www.youtube.com/channel/UCFC2mrZxIAvQETLKbyL08cQ" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="btn-primary syo-btn"
+              >
+                <span>See More SYO on YouTube</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 13h11.86l-5.43 5.43 1.42 1.42L21.14 12l-8.29-8.29-1.42 1.42L16.86 11H5v2z"/></svg>
+              </a>
+
+              <a 
+                href="https://youtube.com/playlist?list=PL3s6rRDd1q0nz4ju8uNkuAWI7YnmroiVa" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="btn-secondary syo-btn"
+              >
+                <span>Miss Irie's Follow Along Series</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pillars Grid -->
+    <div class="pillars-grid">
+      {pillars.map((pillar) => (
+        <div class="pillar-card reveal-card">
+          <div class="pillar-icon">{pillar.icon}</div>
+          <h4 class="pillar-title">{pillar.title}</h4>
+          <p class="pillar-desc">{pillar.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .syo-section {
+    position: relative;
+    padding: 120px 0;
+    background-color: transparent;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .section-header {
+    max-width: 760px;
+    margin: 0 auto 60px;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--sms-pearl-aqua);
+    margin-bottom: 12px;
+  }
+
+  .tag-icon {
+    color: var(--sms-deep-saffron);
+  }
+
+  .section-title {
+    font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+    color: var(--sms-espresso);
+    margin-bottom: 16px;
+  }
+
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: #443b34;
+    line-height: 1.65;
+  }
+
+  .syo-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 60px;
+  }
+
+  .video-card {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(214, 206, 191, 0.7);
+    box-shadow: 0 10px 30px rgba(44, 38, 34, 0.08);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .video-card:hover {
+    border-color: var(--sms-deep-saffron);
+    box-shadow: 0 16px 36px rgba(44, 38, 34, 0.15);
+  }
+
+  .video-frame-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    background-color: #0d0b0a;
+  }
+
+  .video-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .video-meta {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .video-badge {
+    align-self: flex-start;
+    padding: 4px 10px;
+    background-color: var(--sms-deep-saffron-light);
+    border: 1px solid var(--sms-deep-saffron);
+    color: var(--sms-deep-saffron);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    border-radius: 14px;
+  }
+
+  .video-title {
+    font-size: 1.35rem;
+    color: var(--sms-espresso);
+  }
+
+  .video-desc {
+    font-size: 0.88rem;
+    color: #423830;
+    line-height: 1.5;
+  }
+
+  /* Info Column */
+  .syo-card-info {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(214, 206, 191, 0.7);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(44, 38, 34, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .syo-photo-preview {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .syo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    transition: transform 0.6s ease;
+  }
+
+  .syo-card-info:hover .syo-img {
+    transform: scale(1.05);
+  }
+
+  .syo-text-block {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .syo-mission-title {
+    font-size: 1.4rem;
+    color: var(--sms-espresso);
+    font-family: var(--font-display);
+  }
+
+  .syo-mission-lead {
+    font-size: 0.95rem;
+    color: #423830;
+    line-height: 1.7;
+  }
+
+  .syo-resources {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 10px;
+  }
+
+  .syo-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    font-size: 0.86rem;
+  }
+
+  /* Pillars Grid */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .pillar-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(214, 206, 191, 0.7);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 16px rgba(44, 38, 34, 0.05);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--sms-deep-saffron);
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(44, 38, 34, 0.1);
+  }
+
+  .pillar-icon {
+    font-size: 1.8rem;
+  }
+
+  .pillar-title {
+    font-size: 1.05rem;
+    color: var(--sms-espresso);
+    font-family: var(--font-display);
+  }
+
+  .pillar-desc {
+    font-size: 0.85rem;
+    color: #473e36;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1024px) {
+    .syo-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .pillars-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pillars-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

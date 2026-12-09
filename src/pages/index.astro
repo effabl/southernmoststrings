@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Ensembles from '../components/Ensembles.astro';
+import Director from '../components/Director.astro';
+import YouthOrchestra from '../components/YouthOrchestra.astro';
+import Events from '../components/Events.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout 
+  title="Southernmost Strings | Key West Premier String Ensemble"
+  description="Southernmost Strings provides elegant chamber music for weddings, cocktail hours, and private events in Key West and the Florida Keys. Directed by violinist Irie Monte."
+>
+  <Header />
+
+  <main id="main-content">
+    <Hero />
+    <Ensembles />
+    <Director />
+    <YouthOrchestra />
+    <Events />
+    <Contact />
+  </main>
+
+  <Footer />
+
+  <script src="../scripts/animations.ts"></script>
+</Layout>

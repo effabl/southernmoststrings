@@ -1,0 +1,380 @@
+---
+const venues = [
+  'The Studios of Key West',
+  'Tennessee Williams Theatre',
+  'Waterfront Playhouse',
+  'The Hemingway House',
+  "St. Paul's Episcopal Church"
+];
+
+const collaborators = [
+  'Stephanie Jaimes',
+  'Zachary Brown',
+  'Ian Maksin',
+  'Liz O’Hara',
+  'Michelle Sanchez',
+  'Chris Tate',
+  'Electric Blue Yonder'
+];
+---
+
+<section class="director-section" id="about-me">
+  <span class="sms-anchor" id="about-me-anchor"></span>
+
+  <div class="section-container">
+    <div class="director-grid">
+      <!-- Media column -->
+      <div class="director-media-col reveal-elem">
+        <div class="image-stack">
+          <div class="main-portrait-frame">
+            <img 
+              src="/images/director-portrait.webp" 
+              alt="Irie Monte, Director and Violinist" 
+              class="director-img-main" 
+              loading="lazy" 
+            />
+            <div class="frame-tag">Director &amp; Violinist</div>
+          </div>
+          <div class="secondary-portrait-frame">
+            <img 
+              src="/images/director-performance.webp" 
+              alt="Irie Monte performing live violin" 
+              class="director-img-perf" 
+              loading="lazy" 
+            />
+          </div>
+          <div class="experience-card">
+            <span class="exp-number">30</span>
+            <span class="exp-plus">+</span>
+            <span class="exp-text">Years of Violin Artistry</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text / Biography column -->
+      <div class="director-text-col reveal-elem">
+        <div class="section-tag">
+          <span class="tag-icon">✦</span>
+          <span>Artistic Leadership</span>
+        </div>
+
+        <h2 class="director-title">Irie Monte</h2>
+        <h3 class="director-subtitle">Director &amp; Violinist</h3>
+
+        <div class="bio-content">
+          <p>
+            With <strong>30 years of violin experience</strong>, Irie began her classical studies at a young age in New York under the tutelage of <em>Setsuko Nagata of the New York Philharmonic</em>. Driven by a passion for both performance and instruction, she earned her degree in <strong>Music Education from New York University</strong>, where she performed extensively in chamber ensembles and full symphony orchestras, as well as regularly with the highly acclaimed <em>New York Repertory Orchestra</em>.
+          </p>
+
+          <p>
+            Continually refining her craft, she has expanded her artistic breadth through non-classical studies with acclaimed artists <strong>Casey Driessen</strong> and <strong>Mike Block</strong>, immersing herself in the world of fiddle playing and folk traditions.
+          </p>
+
+          <p>
+            In 2015, Irie relocated to Key West and immediately immersed herself in the island’s vibrant artistic community. Over the past decade, she has become a cornerstone of the local music scene as a performer, educator, and community builder.
+          </p>
+
+          <blockquote class="director-quote">
+            “Southernmost Strings represents the culmination of Irie Monte’s dedication to musical performance and education.”
+          </blockquote>
+
+          <div class="details-group">
+            <h4 class="details-heading">Iconic Key West Venues:</h4>
+            <div class="pills-wrapper">
+              {venues.map(v => <span class="venue-pill">{v}</span>)}
+            </div>
+          </div>
+
+          <div class="details-group">
+            <h4 class="details-heading">Artistic Collaborations:</h4>
+            <div class="pills-wrapper">
+              {collaborators.map(c => <span class="collab-pill">{c}</span>)}
+            </div>
+          </div>
+
+          <div class="director-cta-row">
+            <a href="#contact" class="btn-primary">Connect with Irie</a>
+            <a href="#syo" class="btn-secondary">Explore the Youth Orchestra</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .director-section {
+    position: relative;
+    padding: 120px 0;
+    background-color: transparent;
+    overflow: hidden;
+  }
+
+  .director-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 70px;
+    align-items: center;
+  }
+
+  /* Media Stack */
+  .director-media-col {
+    position: relative;
+  }
+
+  .image-stack {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+  }
+
+  .main-portrait-frame {
+    position: relative;
+    width: 82%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 16px 36px rgba(44, 38, 34, 0.12);
+    background-color: #ffffff;
+    z-index: 1;
+  }
+
+  .director-img-main {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 0.6s ease;
+  }
+
+  .main-portrait-frame:hover .director-img-main {
+    transform: scale(1.03);
+  }
+
+  .frame-tag {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--sms-deep-saffron);
+    color: var(--sms-deep-saffron);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 6px 14px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(44, 38, 34, 0.1);
+  }
+
+  .secondary-portrait-frame {
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    width: 55%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 2px solid var(--sms-deep-saffron);
+    box-shadow: 0 16px 36px rgba(44, 38, 34, 0.16);
+    background-color: #ffffff;
+    z-index: 2;
+    transition: transform 0.4s ease;
+  }
+
+  .secondary-portrait-frame:hover {
+    transform: translateY(-6px);
+  }
+
+  .director-img-perf {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .experience-card {
+    position: absolute;
+    top: 20px;
+    right: -10px;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--sms-pearl-aqua);
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 25px rgba(44, 38, 34, 0.1);
+    z-index: 3;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex-wrap: wrap;
+    max-width: 180px;
+  }
+
+  .exp-number {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--sms-deep-saffron);
+    line-height: 1;
+  }
+
+  .exp-plus {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sms-pearl-aqua);
+  }
+
+  .exp-text {
+    font-size: 0.75rem;
+    color: var(--sms-espresso);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    width: 100%;
+  }
+
+  /* Text Column */
+  .director-text-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--sms-pearl-aqua);
+  }
+
+  .tag-icon {
+    color: var(--sms-deep-saffron);
+  }
+
+  .director-title {
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    color: var(--sms-espresso);
+    line-height: 1.1;
+  }
+
+  .director-subtitle {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--sms-deep-saffron);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: -6px;
+  }
+
+  .bio-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #423830;
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .bio-content strong {
+    color: var(--sms-espresso);
+  }
+
+  .bio-content em {
+    color: var(--sms-pearl-aqua);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .director-quote {
+    padding: 16px 20px;
+    border-left: 3px solid var(--sms-deep-saffron);
+    background-color: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 16px rgba(44, 38, 34, 0.05);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-style: italic;
+    color: var(--sms-espresso);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 8px 0;
+  }
+
+  .details-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .details-heading {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sms-pearl-aqua);
+    font-weight: 700;
+  }
+
+  .pills-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .venue-pill {
+    padding: 5px 12px;
+    background-color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(15, 118, 110, 0.35);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--sms-pearl-aqua);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(44, 38, 34, 0.04);
+  }
+
+  .collab-pill {
+    padding: 5px 12px;
+    background-color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(230, 126, 0, 0.35);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--sms-deep-saffron);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(44, 38, 34, 0.04);
+  }
+
+  .director-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .director-grid {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .image-stack {
+      min-height: 440px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .director-img-main {
+      height: 360px;
+    }
+
+    .director-img-perf {
+      height: 240px;
+    }
+
+    .secondary-portrait-frame {
+      bottom: -10px;
+    }
+  }
+</style>
