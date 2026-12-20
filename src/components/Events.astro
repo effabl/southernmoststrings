@@ -1,5 +1,37 @@
 ---
+const todayIso = new Date().toISOString().slice(0, 10);
+
+const upcomingHighlights = [
+  {
+    season: '2026 / 2027 Season',
+    title: 'Island Chamber & Sunset Recitals',
+    venue: 'Key West Historic District & Waterfront Venues',
+    date: 'Fall 2026 – Spring 2027',
+    desc: 'Upcoming series of sunset concerts, private garden performances, and community showcases with the Southernmost Youth Orchestra.',
+    badge: 'Announced',
+    ticketUrl: '#booking-form',
+    ctaLabel: 'Inquire for Dates'
+  },
+  {
+    season: 'Wedding & Gala Season',
+    title: 'Private Celebrations & Luxury Galas',
+    venue: 'Hemingway House, Casa Marina & Private Estates',
+    date: 'Booking Now for 2026 / 2027',
+    desc: 'Accepting inquiries for solo violin, string duo, trio, and quartet for island weddings and corporate gatherings.',
+    badge: 'Accepting Dates',
+    ticketUrl: '#booking-form',
+    ctaLabel: 'Check Availability'
+  }
+];
+
 const pastEvents = [
+  {
+    venue: "The Studios of Key West · Hugh’s View",
+    title: 'December Duo Holiday Concert',
+    role: 'Violin & Cello Duo (Irie Monte & Crispin Campbell)',
+    period: 'Dec 12, 2026',
+    desc: 'Rooftop holiday evening atop Hugh’s View blending seasonal classics and contemporary favorites with panoramic Key West sunset views.',
+  },
   {
     venue: 'Waterfront Playhouse',
     title: 'Once, A Broadway Musical',
@@ -44,42 +76,18 @@ const pastEvents = [
   },
 ];
 
-const upcomingHighlights = [
-  {
-    featured: true,
-    season: 'Holiday 2026',
-    title: 'December Duo Holiday Concert',
-    performers: 'Irie Monte (Violin) & Crispin Campbell (Cello)',
-    venue: 'Hugh’s View (Rooftop) · The Studios of Key West (533 Eaton St)',
-    date: 'Saturday, Dec 12, 2026',
-    time: '6:00 PM – 8:00 PM',
-    price: '$45',
-    desc: 'Join violinist Irie Monte and cellist Crispin Campbell atop Hugh’s View for a festive holiday evening blending seasonal classics and contemporary favorites with panoramic Key West sunset views.',
-    badge: 'Featured Concert',
-    ticketUrl: 'https://www.tskw.org/calendar/december-duo-holiday-concert/',
-    ctaLabel: 'Buy Tickets ($45)'
-  },
-  {
-    season: '2026 / 2027 Season',
-    title: 'Island Chamber & Sunset Recitals',
-    venue: 'Key West Historic District & Waterfront Venues',
-    date: 'Fall 2026 – Spring 2027',
-    desc: 'Upcoming series of sunset concerts, private garden performances, and community showcases with the Southernmost Youth Orchestra.',
-    badge: 'Announced',
-    ticketUrl: '#booking-form',
-    ctaLabel: 'Inquire for Dates'
-  },
-  {
-    season: 'Wedding & Gala Season',
-    title: 'Private Celebrations & Luxury Galas',
-    venue: 'Hemingway House, Casa Marina & Private Estates',
-    date: 'Booking Now for 2026 / 2027',
-    desc: 'Accepting inquiries for solo violin, string duo, trio, and quartet for island weddings and corporate gatherings.',
-    badge: 'Accepting Dates',
-    ticketUrl: '#booking-form',
-    ctaLabel: 'Check Availability'
-  }
-];
+// Any dated event with expiresAfter (YYYY-MM-DD) automatically moves to Past Events once that date passes
+const activeUpcoming = upcomingHighlights.filter((e: any) => !e.expiresAfter || e.expiresAfter >= todayIso);
+const archivedFromUpcoming = upcomingHighlights
+  .filter((e: any) => e.expiresAfter && e.expiresAfter < todayIso)
+  .map((e: any) => ({
+    venue: e.venue,
+    title: e.title,
+    role: e.performers || 'Live Performance',
+    period: e.date,
+    desc: e.desc,
+  }));
+const allPastEvents = [...archivedFromUpcoming, ...pastEvents];
 ---
 
 <section class="events-section" id="upcoming-events">
@@ -108,7 +116,7 @@ const upcomingHighlights = [
       </div>
 
       <div class="upcoming-grid">
-        {upcomingHighlights.map((event) => (
+        {activeUpcoming.map((event) => (
           <div class={`upcoming-card reveal-card ${event.featured ? 'featured' : ''}`}>
             <div class="upcoming-card-top">
               <span class={`event-badge ${event.featured ? 'badge-featured' : ''}`}>{event.badge}</span>
@@ -163,7 +171,7 @@ const upcomingHighlights = [
       </div>
 
       <div class="past-grid">
-        {pastEvents.map((event, idx) => (
+        {allPastEvents.map((event, idx) => (
           <div class="past-card reveal-card" data-idx={idx}>
             <div class="past-card-header">
               <span class="past-venue">{event.venue}</span>
@@ -261,10 +269,13 @@ const upcomingHighlights = [
     font-weight: 500;
   }
 
-  /* Upcoming Grid */
+  /* Auto-archive any dated upcoming event once its date passes */
+  .upcoming-card[data-expires] {
+    transition: opacity 0.3s ease;
+  }
   .upcoming-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 28px;
   }
 
