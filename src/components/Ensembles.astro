@@ -6,8 +6,8 @@ const ensembles = [
     tag: 'Intimate & Romantic',
     image: '/images/ensemble-solo.webp',
     alt: 'Solo violinist playing at sunset wedding ceremony',
-    description: 'Intimate, elegant, and deeply moving—perfect for beachside ceremonies and private cocktail hours.',
-    idealFor: ['Beachside ceremonies', 'Intimate elopements', 'Private cocktail hours', 'Proposals'],
+    description: 'Intimate, elegant, and deeply moving—perfect for beachside ceremonies and cocktail hours.',
+    idealFor: ['Beachside ceremonies', 'Intimate elopements', 'Cocktail hours', 'Romantic proposals'],
   },
   {
     id: 'string-duo',
@@ -33,8 +33,8 @@ const ensembles = [
     tag: 'Grand Luxury Experience',
     image: '/images/ensemble-quartet.webp',
     alt: 'Full string quartet in formal performance',
-    description: 'The ultimate luxury experience. Full, sweeping arrangements for grand entrances and unforgettable events.',
-    idealFor: ['Grand entrances', 'Luxury estate weddings', 'Ballroom galas', 'Orchestral pop & classical favorites'],
+    description: 'The ultimate luxury experience—sweeping arrangements for grand entrances and formal galas.',
+    idealFor: ['Grand entrances', 'Luxury estate weddings', 'Ballroom galas', 'Pop & classical favorites'],
   },
 ];
 ---
@@ -86,7 +86,7 @@ const ensembles = [
 
             <div class="card-footer">
               <a 
-                href={`#contact?ensemble=${encodeURIComponent(ensemble.name)}`} 
+                href="#booking-form" 
                 class="btn-secondary card-btn"
                 data-ensemble-name={ensemble.name}
               >
@@ -101,17 +101,31 @@ const ensembles = [
 </section>
 
 <script>
-  // Pre-fill ensemble selection when clicking "Inquire For ..."
+  // Pre-fill ensemble selection and smoothly scroll to form when clicking "Inquire For ..."
   const inquiryButtons = document.querySelectorAll('.card-btn');
   const ensembleSelect = document.getElementById('ensemble-select') as HTMLSelectElement | null;
 
   inquiryButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
+      e.preventDefault();
       const ensembleName = btn.getAttribute('data-ensemble-name');
       if (ensembleSelect && ensembleName) {
         ensembleSelect.value = ensembleName;
         // Trigger change event if needed
         ensembleSelect.dispatchEvent(new Event('change'));
+      }
+
+      // Smoothly scroll to the contact form, accounting for fixed header height
+      const target = document.getElementById('booking-form') || document.getElementById('contact');
+      if (target) {
+        const header = document.querySelector('.site-header') || document.querySelector('header');
+        const headerOffset = header ? header.getBoundingClientRect().height : 85;
+        const targetTop = target.getBoundingClientRect().top + window.pageYOffset - headerOffset - 24;
+
+        window.scrollTo({
+          top: targetTop,
+          behavior: 'smooth'
+        });
       }
     });
   });
@@ -241,27 +255,34 @@ const ensembles = [
   }
 
   .card-title {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
     color: var(--sms-espresso);
     font-family: var(--font-display);
     margin-bottom: 8px;
-    min-height: 2rem;
+    height: 2.2rem;
+    display: flex;
+    align-items: center;
   }
 
   .card-desc {
-    font-size: 0.92rem;
-    line-height: 1.6;
+    font-size: 0.9rem;
+    line-height: 1.55;
     color: #423830;
-    min-height: 4.8rem;
+    height: 4.8rem;
+    overflow: hidden;
     margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
   }
 
   .card-ideal {
     padding: 14px 0 0;
     border-top: 1px solid rgba(44, 38, 34, 0.1);
-    flex-grow: 1;
+    height: 145px;
     display: flex;
     flex-direction: column;
+    margin-bottom: 16px;
   }
 
   .ideal-heading {
@@ -271,15 +292,15 @@ const ensembles = [
     letter-spacing: 0.12em;
     color: var(--sms-pearl-aqua);
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .ideal-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 0;
   }
 
   .ideal-item {
@@ -287,28 +308,42 @@ const ensembles = [
     color: #473e36;
     font-weight: 500;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
+    line-height: 1.4;
   }
 
   .check-bullet {
     color: var(--sms-deep-saffron);
     font-weight: 700;
     font-size: 0.75rem;
+    line-height: 1.4;
+    flex-shrink: 0;
   }
 
   .card-footer {
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 0;
   }
 
   .card-btn {
     width: 100%;
-    padding: 11px 16px;
-    font-size: 0.82rem;
+    height: 46px;
+    padding: 0 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   @media (max-width: 1120px) {
+    .ensemble-card {
+      background-color: #ffffff;
+    }
+
     .ensembles-grid {
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
@@ -316,6 +351,14 @@ const ensembles = [
   }
 
   @media (max-width: 640px) {
+    .ensembles-section {
+      background-color: #faf7f2 !important;
+    }
+
+    .ensemble-card {
+      background-color: #ffffff !important;
+    }
+
     .ensembles-grid {
       grid-template-columns: 1fr;
       gap: 24px;

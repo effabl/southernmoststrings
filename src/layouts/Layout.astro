@@ -22,6 +22,7 @@ const {
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:image" content="/images/logo.webp" />
+		<meta name="theme-color" content="#faf7f2" />
 
 		<!-- Google Fonts: Bellota & Poppins -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,6 +93,14 @@ const {
 		color: var(--sms-dark-text);
 		line-height: 1.6;
 		overflow-x: hidden;
+	}
+
+	@media (max-width: 960px) {
+		body {
+			background-color: #faf7f2 !important;
+			background-image: none !important;
+			background-attachment: scroll !important;
+		}
 	}
 
 	::selection {

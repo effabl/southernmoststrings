@@ -126,6 +126,23 @@ export function initAnimations() {
     });
   }
 
+  // 5b. Live Performances Staggered Cards Reveal
+  const performanceCards = document.querySelectorAll('.performances-grid .performance-card');
+  if (performanceCards.length) {
+    gsap.from(performanceCards, {
+      opacity: 0,
+      y: 45,
+      duration: 0.85,
+      stagger: 0.15,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.performances-grid',
+        start: 'top 82%',
+        toggleActions: 'play none none none',
+      },
+    });
+  }
+
   // 6. Director Bio - Parallax Overlap Effect
   const directorMedia = document.querySelector('.director-media-col');
   const directorText = document.querySelector('.director-text-col');

@@ -2,6 +2,7 @@
 const navLinks = [
   { name: 'SYO', href: '#syo' },
   { name: 'Ensembles', href: '#ensembles' },
+  { name: 'Listen', href: '#listen' },
   { name: 'Upcoming Events', href: '#upcoming-events' },
   { name: 'About Me', href: '#about-me' },
   { name: 'Contact', href: '#contact' },
@@ -317,7 +318,7 @@ const navLinks = [
     left: 0;
     width: 100%;
     height: calc(100vh - var(--header-height));
-    background-color: rgba(255, 255, 255, 0.98);
+    background-color: #faf7f2;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     transform: translateY(-100%);
@@ -388,6 +389,11 @@ const navLinks = [
   }
 
   @media (max-width: 960px) {
+    .site-header {
+      background-color: #ffffff !important;
+      border-bottom: 1px solid rgba(214, 206, 191, 0.7);
+    }
+
     .desktop-nav,
     .header-actions .header-cta {
       display: none;

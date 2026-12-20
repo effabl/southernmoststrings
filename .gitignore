@@ -20,5 +20,8 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# Gemini CLI / Agent settings
+.gemini/
+
 # jetbrains setting folder
 .idea/

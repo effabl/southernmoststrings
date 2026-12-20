@@ -46,12 +46,28 @@ const pastEvents = [
 
 const upcomingHighlights = [
   {
+    featured: true,
+    season: 'Holiday 2026',
+    title: 'December Duo Holiday Concert',
+    performers: 'Irie Monte (Violin) & Crispin Campbell (Cello)',
+    venue: 'Hugh’s View (Rooftop) · The Studios of Key West (533 Eaton St)',
+    date: 'Saturday, Dec 12, 2026',
+    time: '6:00 PM – 8:00 PM',
+    price: '$45',
+    desc: 'Join violinist Irie Monte and cellist Crispin Campbell atop Hugh’s View for a festive holiday evening blending seasonal classics and contemporary favorites with panoramic Key West sunset views.',
+    badge: 'Featured Concert',
+    ticketUrl: 'https://www.tskw.org/calendar/december-duo-holiday-concert/',
+    ctaLabel: 'Buy Tickets ($45)'
+  },
+  {
     season: '2026 / 2027 Season',
     title: 'Island Chamber & Sunset Recitals',
     venue: 'Key West Historic District & Waterfront Venues',
     date: 'Fall 2026 – Spring 2027',
     desc: 'Upcoming series of sunset concerts, private garden performances, and community showcases with the Southernmost Youth Orchestra.',
-    badge: 'Announced'
+    badge: 'Announced',
+    ticketUrl: '#booking-form',
+    ctaLabel: 'Inquire for Dates'
   },
   {
     season: 'Wedding & Gala Season',
@@ -59,7 +75,9 @@ const upcomingHighlights = [
     venue: 'Hemingway House, Casa Marina & Private Estates',
     date: 'Booking Now for 2026 / 2027',
     desc: 'Accepting inquiries for solo violin, string duo, trio, and quartet for island weddings and corporate gatherings.',
-    badge: 'Accepting Dates'
+    badge: 'Accepting Dates',
+    ticketUrl: '#booking-form',
+    ctaLabel: 'Check Availability'
   }
 ];
 ---
@@ -91,9 +109,9 @@ const upcomingHighlights = [
 
       <div class="upcoming-grid">
         {upcomingHighlights.map((event) => (
-          <div class="upcoming-card reveal-card">
+          <div class={`upcoming-card reveal-card ${event.featured ? 'featured' : ''}`}>
             <div class="upcoming-card-top">
-              <span class="event-badge">{event.badge}</span>
+              <span class={`event-badge ${event.featured ? 'badge-featured' : ''}`}>{event.badge}</span>
               <span class="event-season">{event.season}</span>
             </div>
             <h4 class="upcoming-title">{event.title}</h4>
@@ -104,12 +122,30 @@ const upcomingHighlights = [
               </span>
               <span class="meta-row">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg>
-                <span>{event.date}</span>
+                <span>{event.date}{event.time ? ` · ${event.time}` : ''}</span>
               </span>
+              {event.performers && (
+                <span class="meta-row performers-row">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                  <span>{event.performers}</span>
+                </span>
+              )}
             </div>
             <p class="upcoming-desc">{event.desc}</p>
             <div class="upcoming-cta">
-              <a href="#contact" class="btn-primary event-btn">Inquire for Tickets / Dates</a>
+              <a
+                href={event.ticketUrl || '#booking-form'}
+                class={`btn-primary event-btn ${event.featured ? 'featured-btn' : ''}`}
+                target={event.ticketUrl?.startsWith('http') ? '_blank' : undefined}
+                rel={event.ticketUrl?.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                <span>{event.ctaLabel || 'Inquire for Tickets / Dates'}</span>
+                {event.ticketUrl?.startsWith('http') && (
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" class="external-icon">
+                    <path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>
+                  </svg>
+                )}
+              </a>
             </div>
           </div>
         ))}
@@ -228,7 +264,7 @@ const upcomingHighlights = [
   /* Upcoming Grid */
   .upcoming-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 28px;
   }
 
@@ -238,7 +274,7 @@ const upcomingHighlights = [
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(230, 126, 0, 0.35);
     border-radius: var(--radius-lg);
-    padding: 36px 30px;
+    padding: 34px 26px;
     box-shadow: 0 10px 30px rgba(44, 38, 34, 0.08);
     display: flex;
     flex-direction: column;
@@ -250,6 +286,12 @@ const upcomingHighlights = [
     transform: translateY(-6px);
     border-color: var(--sms-deep-saffron);
     box-shadow: 0 18px 40px rgba(44, 38, 34, 0.14), 0 0 25px rgba(230, 126, 0, 0.15);
+  }
+
+  .upcoming-card.featured {
+    border-color: var(--sms-deep-saffron);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(254, 248, 240, 0.95) 100%);
+    box-shadow: 0 12px 35px rgba(230, 126, 0, 0.12), 0 4px 12px rgba(44, 38, 34, 0.05);
   }
 
   .upcoming-card-top {
@@ -270,6 +312,12 @@ const upcomingHighlights = [
     border-radius: 20px;
   }
 
+  .badge-featured {
+    background-color: var(--sms-deep-saffron);
+    color: #ffffff;
+    border-color: var(--sms-deep-saffron);
+  }
+
   .event-season {
     font-size: 0.82rem;
     color: var(--sms-pearl-aqua);
@@ -277,7 +325,7 @@ const upcomingHighlights = [
   }
 
   .upcoming-title {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
     color: var(--sms-espresso);
     font-family: var(--font-display);
     line-height: 1.25;
@@ -299,8 +347,13 @@ const upcomingHighlights = [
     font-weight: 500;
   }
 
+  .performers-row {
+    font-weight: 600;
+    color: var(--sms-deep-saffron);
+  }
+
   .upcoming-desc {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: #423830;
     line-height: 1.6;
     flex-grow: 1;
@@ -311,9 +364,23 @@ const upcomingHighlights = [
   }
 
   .event-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
     padding: 12px;
     font-size: 0.88rem;
+    text-decoration: none;
+  }
+
+  .external-icon {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .event-btn:hover .external-icon {
+    transform: translate(2px, -2px);
   }
 
   /* Past Events Grid */
@@ -394,18 +461,37 @@ const upcomingHighlights = [
     line-height: 1.5;
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1100px) {
     .upcoming-grid {
-      grid-template-columns: 1fr;
-    }
-    .past-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 768px) {
+    .upcoming-grid {
+      grid-template-columns: 1fr;
+    }
     .past-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .events-section {
+      background-color: #faf7f2 !important;
+    }
+
+    .upcoming-card,
+    .past-card {
+      background-color: #ffffff;
+    }
+
+    .upcoming-card.featured {
+      background: linear-gradient(180deg, #ffffff 0%, #fef8f0 100%);
+    }
+
+    .past-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 </style>
